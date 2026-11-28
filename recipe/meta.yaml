@@ -1,12 +1,17 @@
-{% set version = "4.6.2" %}
+{% set version = "5.2.3" %}
+# The modified Optima of gemshub (branch optima_develop), built into this package (lib/gems3k-optima).
+{% set optima_commit = "c09e303ffe21a9c60c0bc4b5a999c10460aaeeb9" %}
 
 package:
   name: gems3k
   version: {{ version }}
 
 source:
-  url: https://github.com/gemshub/GEMS3K/archive/v{{ version }}.tar.gz
-  sha256: 6e1d285f6cb6e9094857554e0d3d6612970629ffb756ce945e6a2d0732698ce7
+  - url: https://github.com/gemshub/GEMS3K/archive/v{{ version }}.tar.gz
+    sha256: 92509ae81eca9702fe8855327a6d36302e695ed64ebc6b100d435f8ddc734b92
+  - url: https://github.com/gemshub/optima/archive/{{ optima_commit }}.tar.gz
+    sha256: 4031b37b1b4e79b2f0c3a9383bc879a9348f759d1692b432efa73e9e76d875d9
+    folder: optima-src
 
 build:
   number: 0
@@ -34,8 +39,9 @@ requirements:
     - zeromq
     - cppzmq
     - spdlog
+    - eigen >=3.4.0
     - chemicalfun >=0.1.13
-    - thermofun >=0.7.1
+    - thermofun >=0.7.1,<1
     - autodiff
 
   run:
@@ -43,24 +49,32 @@ requirements:
     - zeromq
     - cppzmq
     - spdlog
+    - eigen >=3.4.0  # the Optima headers inside this package need it
     - chemicalfun >=0.1.13
-    - thermofun >=0.7.1
+    - thermofun >=0.7.1,<1
 
 test:
   commands:
     - test -d ${PREFIX}/include/GEMS3K  # [unix]
     - test -f ${PREFIX}/include/GEMS3K/node.h  # [unix]
+    - test -f ${PREFIX}/lib/cmake/GEMS3K/GEMS3KConfig.cmake  # [unix]
+    - test -f ${PREFIX}/lib/gems3k-optima/lib/cmake/Optima/OptimaConfig.cmake  # [unix]
     - if exist %LIBRARY_PREFIX%\include\GEMS3K\node.h (exit 0) else (exit 1)  # [win]
+    - if exist %LIBRARY_PREFIX%\lib\gems3k-optima\lib\cmake\Optima\OptimaConfig.cmake (exit 0) else (exit 1)  # [win]
   imports:
     - solmod4rkt
 
 about:
   home: https://github.com/gemshub/GEMS3K
-  license: LGPL-3.0-or-later
+  license: LGPL-3.0-or-later AND LGPL-2.1-or-later AND Apache-2.0
   license_family: LGPL
-  license_file: LICENSE
-  summary: Numerical kernel solver of the GEM-Selektor v.3 package for geochemical modelling.
-  doc_url: https://github.com/gemshub/GEMS3K
+  license_file:
+    - COPYING
+    - COPYING.LESSER
+    - optima-src/LICENSE.md   # the modified Optima built into this package
+    - simdjson/LICENSE        # simdjson, bundled in GEMS3K
+  summary: Numerical kernel solver of the GEM-Selektor v.3 package for geochemical modelling, with the Optima solver.
+  doc_url: https://github.com/gemshub/GEMS3K/blob/master/Docs/SOLVER-OPTIONS-GUIDE.md
   dev_url: https://github.com/gemshub/GEMS3K
 
 extra:
