@@ -1,4 +1,4 @@
-{% set version = "5.3.1" %}
+{% set version = "5.3.2" %}
 # The modified Optima of gemshub (branch optima_develop), built into this package (lib/gems3k-optima).
 {% set optima_commit = "c09e303ffe21a9c60c0bc4b5a999c10460aaeeb9" %}
 
@@ -8,7 +8,7 @@ package:
 
 source:
   - url: https://github.com/gemshub/GEMS3K/archive/v{{ version }}.tar.gz
-    sha256: 1703cc8df69844c1218ddc53f85bbe88f53b0a84104c78277e0ee7189ee3340f
+    sha256: d238c3aad86df775a89073b92398fc5196a6cc373dc8625f20420a6b52874dfe
   - url: https://github.com/gemshub/optima/archive/{{ optima_commit }}.tar.gz
     sha256: 4031b37b1b4e79b2f0c3a9383bc879a9348f759d1692b432efa73e9e76d875d9
     folder: optima-src
@@ -41,7 +41,7 @@ requirements:
     - spdlog
     - eigen >=3.4.0
     - chemicalfun >=0.1.13
-    - thermofun >=2.1.0,<3
+    - thermofun >=2.1.1,<3
     - autodiff
 
   run:
@@ -51,7 +51,7 @@ requirements:
     - spdlog
     - eigen >=3.4.0  # the Optima headers inside this package need it
     - chemicalfun >=0.1.13
-    - thermofun >=2.1.0,<3
+    - thermofun >=2.1.1,<3
 
 test:
   commands:
