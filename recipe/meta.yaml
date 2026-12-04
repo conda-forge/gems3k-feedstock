@@ -14,8 +14,8 @@ source:
     folder: optima-src
 
 build:
-  number: 0
-  skip: true  # [(win and vc<14) or linux_aarch64 or linux_ppc64le or py==315]
+  number: 1
+  skip: true  # [(win and vc<14) or linux_aarch64 or linux_ppc64le]
 
 requirements:
   build:
