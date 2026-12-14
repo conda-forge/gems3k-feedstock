@@ -31,6 +31,7 @@ cmake -G Ninja ^
       -DOptima_DIR="%LIBRARY_PREFIX%/%OPT_SUB%/lib/cmake/Optima" ^
       -DGEMS3K_OPTIMA_SUBDIR="%OPT_SUB%" ^
       -DUSE_OPTIMA_SOLVER=ON ^
+      -DCMAKE_TRY_COMPILE_CONFIGURATION=Release ^
       -DPython_EXECUTABLE="%PYTHON%" ^
       -DPython_INCLUDE_DIR="%PYTHON_INCLUDE%" ^
       -DPython_LIBRARY="%PYTHON_LIB%" ^
