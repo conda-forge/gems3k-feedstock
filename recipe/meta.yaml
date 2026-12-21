@@ -1,4 +1,4 @@
-{% set version = "5.4.3" %}
+{% set version = "5.4.4" %}
 # The modified Optima of gemshub (branch optima_develop), built into this package (lib/gems3k-optima).
 {% set optima_commit = "8f70c70d146ab9326bcca4e3e4ddf8aa815602b8" %}
 
@@ -8,7 +8,7 @@ package:
 
 source:
   - url: https://github.com/gemshub/GEMS3K/archive/v{{ version }}.tar.gz
-    sha256: 721ad15aca9a0afba944800762b53d20c7dd01d417c2cddfd9a441ff911c3a96
+    sha256: 85d80c712c1ad1e133ab418cdf31ef4b2553fd5ac4e09e9d315a8caf69c4dd4d
   - url: https://github.com/gemshub/optima/archive/{{ optima_commit }}.tar.gz
     sha256: ab96b05df5a9fbc1f93b3e32b3ef2550f0fc23ffebc6427fa75d0f7125dacc9c
     folder: optima-src
